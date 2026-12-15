@@ -1,39 +1,44 @@
 # Sandbox VR
 
-Standalone VR physics sandbox for **PICO 4**.
+Standalone first-person physics sandbox for **PICO 4**.
 
-## Project status
+## Current prototype
 
-This repository is being set up as a Unity project. The first milestone is a small standalone scene with:
-- OpenXR-based VR runtime support;
-- first-person head tracking and controller input;
-- a simple test room;
-- grabbable physics objects;
-- Android APK builds through GitHub Actions.
+The repository now includes an initial XR scene bootstrap and runtime prototype:
+- HMD pose is expected to be driven by the active OpenXR runtime;
+- left/right controller 6DoF position and rotation are read from Unity XR InputDevices;
+- two colored physics cubes spawn in front of the player;
+- temporary low-poly hand proxies follow the controllers;
+- button-driven finger curl prototype:
+  - thumb: primary 2D-axis click;
+  - index: trigger;
+  - middle: grip;
+  - ring: primary face button;
+  - little finger: secondary face button.
 
-The PICO-specific XR package and device validation will be added after the base Unity project is imported and the exact SDK version is pinned.
+The hand proxies are temporary. The FAB hand pack is rigged and includes Albedo, but its FBX/texture files are not included in this repository yet. Import the pack into Unity, then the proxy visuals can be replaced with its rigged prefabs/meshes. The current finger-input prototype rotates simple finger pivots; it is not yet wired to the FAB skeleton's actual bone transforms.
+
+## Create the initial scene
+
+In Unity Editor, open **Tools → Sandbox VR → Create Initial XR Scene**. This creates Assets/Scenes/InitialXRScene.unity and sets it as the first build scene.
 
 ## Requirements
 
-- Unity **2022.3 LTS** (exact patch: `2022.3.62f1`)
-- Android Build Support, Android SDK & NDK Tools, and OpenJDK modules
-- PICO 4 for device testing
+- Unity **2022.3 LTS** (2022.3.62f1)
+- Android Build Support, Android SDK & NDK Tools, and OpenJDK
+- PICO XR SDK/OpenXR configuration for Android
+- PICO 4 for device validation
 
-## Open the project
-
-1. Clone or download this repository.
-2. In Unity Hub, choose **Add project from disk** and select the repository folder.
-3. Install the Android modules if Unity Hub asks.
-4. Open the project and allow Package Manager to resolve dependencies.
+The PICO SDK/OpenXR loader still needs to be imported and enabled in the Unity project settings. Until that is done, controller tracking and headset runtime startup are not confirmed on-device.
 
 ## Cloud APK builds
 
-The workflow is in `.github/workflows/android-apk.yml`. It builds an Android APK and uploads it as a workflow artifact.
+The workflow is in .github/workflows/android-apk.yml. It builds an Android APK and uploads it as a workflow artifact.
 
-For Unity licensing, add a repository Actions secret named `UNITY_LICENSE` containing a valid Unity license file. The workflow cannot build until this secret is configured.
+Add a repository Actions secret named UNITY_LICENSE containing a valid Unity license file. The workflow cannot build until this secret is configured.
 
-Run it from **Actions → Build Android APK → Run workflow**, or push a change to `main`.
+Run it from **Actions → Build Android APK → Run workflow**, or push a change to main.
 
-## Important
+## Validation status
 
-A successful Android build is not proof of PICO 4 compatibility. We will verify OpenXR runtime startup, controller tracking, refresh rate, rendering and performance on the headset before calling a build playable.
+The scene bootstrap and C# prototype have been committed, but have not yet been compiled in Unity or tested on PICO 4. A successful Android build alone does not prove PICO compatibility.
