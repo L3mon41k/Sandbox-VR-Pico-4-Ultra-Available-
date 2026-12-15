@@ -67,10 +67,22 @@ namespace SandboxVR
 
             // The OpenXR runtime drives the HMD camera pose. Controller poses are read
             // from the same XR input subsystem in tracking-origin space.
+            UpdateHeadsetPose();
             UpdateController(leftController, leftHand);
             UpdateController(rightController, rightHand);
             UpdateFingerCurl(leftController, leftFingers);
             UpdateFingerCurl(rightController, rightFingers);
+        }
+
+        private void UpdateHeadsetPose()
+        {
+            if (!hmd.isValid || xrCamera == null) return;
+            if (hmd.TryGetFeatureValue(CommonUsages.devicePosition, out Vector3 headPosition) &&
+                hmd.TryGetFeatureValue(CommonUsages.deviceRotation, out Quaternion headRotation))
+            {
+                xrCamera.transform.localPosition = headPosition;
+                xrCamera.transform.localRotation = headRotation;
+            }
         }
 
         private void UpdateController(InputDevice device, Transform hand)
